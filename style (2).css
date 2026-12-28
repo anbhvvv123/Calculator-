@@ -1,0 +1,98 @@
+/* Colours: change these to restyle the whole app */
+:root {
+  color-scheme: dark;
+  --bg: linear-gradient(145deg, #0d1024, #1b1538 55%, #0c2233);
+  --card: rgba(255, 255, 255, .06);
+  --key: rgba(255, 255, 255, .08);
+  --fn: rgba(140, 160, 255, .2);
+  --text: #f3f4ff;
+  --muted: #a9adcc;
+  --accent: #ffb454;
+  --accent-text: #241400;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: linear-gradient(145deg, #eef1ff, #f8f0ff 55%, #e7f6fa);
+  --card: rgba(255, 255, 255, .8);
+  --key: #fff;
+  --fn: #dfe4ff;
+  --text: #191c33;
+  --muted: #565a78;
+  --accent: #a85400;
+  --accent-text: #fff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg) fixed;
+  color: var(--text);
+}
+header, main { width: 100%; max-width: 760px; margin: 0 auto; }
+header, .history-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+header { margin-bottom: 16px; }
+h1 { font-size: 1.4rem; }
+h2 { font-size: 1.05rem; }
+main { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; }
+.card {
+  background: var(--card);
+  border: 1px solid rgba(140, 150, 200, .25);
+  border-radius: 28px;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(5, 5, 30, .25);
+}
+button {
+  font: inherit;
+  color: var(--text);
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .1s, filter .2s, background-color .2s;
+}
+button:hover { filter: brightness(1.18); }
+button:active, button.pressed { transform: scale(.93); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pill { background: var(--key); border-radius: 99px; padding: 8px 14px; font-size: .85rem; }
+.display { text-align: right; margin-bottom: 18px; }
+.expression { min-height: 1.5em; color: var(--muted); overflow-wrap: anywhere; }
+.result {
+  display: block;
+  min-height: 72px;
+  line-height: 72px;
+  font-size: 3.4rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+.result.long { font-size: 2.2rem; }
+.result.error { font-size: 1.4rem; color: var(--accent); }
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.keys button { min-height: 62px; border-radius: 18px; background: var(--key); font-size: 1.4rem; }
+.keys .fn { background: var(--fn); font-size: 1.1rem; }
+.keys .op { color: var(--accent); font-size: 1.8rem; }
+.keys .op.active, .keys .equals { background: var(--accent); color: var(--accent-text); }
+.history { display: flex; flex-direction: column; gap: 14px; }
+#empty { color: var(--muted); }
+#history { list-style: none; max-height: 480px; overflow-y: auto; }
+#history button {
+  width: 100%;
+  text-align: right;
+  background: none;
+  border-radius: 12px;
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+#history button:hover { background: var(--key); }
+#history small { display: block; color: var(--muted); }
+#history li { animation: slide .25s ease; }
+@keyframes slide { from { opacity: 0; transform: translateY(-8px); } }
+@media (max-width: 640px) {
+  body { padding: 14px 10px; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 14px; border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
